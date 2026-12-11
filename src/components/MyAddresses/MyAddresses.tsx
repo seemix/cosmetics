@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { FiEdit2, FiPlus, FiTrash2 } from 'react-icons/fi';
 import AddressForm from '@/components/AddressForm/AddressForm';
-import { usesDivision } from '@/components/AddressForm/addressSchema';
+import { placeOf, usesDivision } from '@/components/AddressForm/addressSchema';
 import Loader from '@/components/Loader/Loader';
 import {
 	deleteAddress,
@@ -13,13 +13,6 @@ import {
 } from '@/lib/api/addresses';
 import { useAuthStore } from '@/stores/auth.store';
 import type { Address } from '@/types/address';
-
-/** Where the parcel goes: the point for a branch or postomat, the street for a courier. */
-function placeOf(address: Address): string {
-	if (usesDivision(address.deliveryType)) return address.division?.name ?? '';
-	const street = [address.street, address.house].filter(Boolean).join(' ');
-	return address.apartment ? `${street}, ${address.apartment}` : street;
-}
 
 export default function MyAddresses() {
 	const t = useTranslations('Addresses');

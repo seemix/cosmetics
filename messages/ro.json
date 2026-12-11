@@ -93,7 +93,8 @@
     "fieldRequired": "Câmp obligatoriu",
     "fieldTooShort": "Prea scurt",
     "phoneMustBe8Digits": "Introduceți 8 cifre",
-    "fieldTooLong": "Prea lung"
+    "fieldTooLong": "Prea lung",
+    "chooseDeliveryMethod": "Alegeți modalitatea de livrare"
   },
   "Cart": {
     "cart": "Coş",
@@ -137,7 +138,16 @@
     "shipping": "Livrare",
     "companyTariff": "conform tarifelor companiei de transport",
     "freeShipping": "GRATUIT",
-    "freeShippingThreshold": "la comenzi de peste {amount} lei"
+    "freeShippingThreshold": "la comenzi de peste {amount} lei",
+    "deliveryMethod": "Modalitatea de livrare",
+    "methodNovaPost": "Nova Post",
+    "methodOther": "Altă modalitate (se convine cu managerul)",
+    "otherHint": "Managerul vă va contacta pentru a conveni asupra livrării. Dorințele le puteți scrie în comentariu.",
+    "shippingAddress": "Adresa de livrare",
+    "newAddress": "Adresă nouă",
+    "saveAddress": "Salvează adresa în cont",
+    "addressNotFound": "Adresa selectată nu mai este disponibilă. Alegeți alta sau introduceți una nouă.",
+    "invalidAddress": "Verificați adresa de livrare: unele câmpuri sunt completate greșit."
   },
   "OrderStatus": {
     "pending": "Acceptată",

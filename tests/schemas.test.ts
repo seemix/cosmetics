@@ -5,14 +5,26 @@ import { createRegisterSchema } from '@/components/RegisterForm/registerSchema';
 const t = (key: string) => key;
 
 const order = {
-	name: 'Ion',
-	surname: 'Popescu',
 	email: 'ion@example.com',
+	deliveryMethod: 'other',
+	addressId: '',
+	firstName: 'Ion',
+	lastName: 'Popescu',
 	phone: '61033551',
+	deliveryType: 'warehouse' as const,
+	settlement: null,
+	division: null,
+	street: '',
+	house: '',
+	apartment: '',
+	saveAddress: false,
 	paymentType: 'cash' as const,
-	city: 'Chisinau',
-	street: 'Stefan cel Mare 1',
 };
+
+const paths = (data: unknown) =>
+	checkoutSchema(t)
+		.safeParse(data)
+		.error?.issues.map((issue) => issue.path.join('.')) ?? [];
 
 describe('checkoutSchema', () => {
 	it('accepts a cash order without SRL', () => {
@@ -41,6 +53,26 @@ describe('checkoutSchema', () => {
 		expect(
 			checkoutSchema(t).safeParse({ ...order, phone: '123' }).success,
 		).toBe(false);
+	});
+
+	it('requires a delivery method', () => {
+		expect(paths({ ...order, deliveryMethod: '' })).toEqual(['deliveryMethod']);
+	});
+
+	it('requires the Nova Post address only for a new address', () => {
+		expect(paths({ ...order, deliveryMethod: 'novapost' })).toEqual([
+			'settlement',
+			'division',
+		]);
+		expect(
+			paths({
+				...order,
+				deliveryMethod: 'novapost',
+				addressId: 'a1',
+				firstName: '',
+				phone: '',
+			}),
+		).toEqual([]);
 	});
 });
 

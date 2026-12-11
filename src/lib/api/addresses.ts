@@ -4,6 +4,7 @@ import { apiClient } from '@/lib/api/client';
 import type {
 	Address,
 	AddressInput,
+	DefaultAddress,
 	Division,
 	Settlement,
 } from '@/types/address';
@@ -25,6 +26,12 @@ export async function fetchAddresses(customerId: string): Promise<Address[]> {
 		},
 	});
 	return data.docs;
+}
+
+/** Checkout prefill for the signed-in customer (backend contract, section 3). */
+export async function fetchDefaultAddress(): Promise<DefaultAddress> {
+	const { data } = await apiClient.get<DefaultAddress>('addresses/default');
+	return data;
 }
 
 export async function createAddress(address: AddressInput): Promise<Address> {

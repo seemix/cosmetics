@@ -1,26 +1,49 @@
 import { z } from 'zod';
+import {
+	checkPlace,
+	checkRecipient,
+	placeShape,
+	recipientShape,
+} from '@/components/AddressForm/addressSchema';
 
 type Translator = (key: string) => string;
+
+/** Delivery methods a customer can pick on the site (Q21). */
+export const DELIVERY_METHODS = ['novapost', 'other'] as const;
 
 export const checkoutSchema = (t: Translator) =>
 	z
 		.object({
-			name: z.string().min(1, t('fieldRequired')).min(2, t('fieldTooShort')),
-			surname: z.string().min(1, t('fieldRequired')).min(2, t('fieldTooShort')),
 			email: z.string().min(1, t('fieldRequired')).email(t('incorrectEmail')),
-			phone: z
-				.string()
-				.min(1, t('fieldRequired'))
-				.regex(/^\d{8}$/, t('phoneMustBe8Digits')),
+			/** '' until the customer picks one. */
+			deliveryMethod: z.string(),
+			/** A saved address, or '' for a new one. */
+			addressId: z.string(),
+			...recipientShape,
+			...placeShape,
+			saveAddress: z.boolean(),
 			paymentType: z.enum(['cash', 'transfer'] as const, {
 				error: t('fieldRequired'),
 			}),
 			SRL: z.string().optional(),
-			city: z.string().min(1, t('fieldRequired')).min(3, t('fieldTooShort')),
-			street: z.string().min(1, t('fieldRequired')).min(3, t('fieldTooShort')),
 			comment: z.string().optional(),
 		})
 		.superRefine((data, ctx) => {
+			if (data.deliveryMethod === 'other') {
+				checkRecipient(data, ctx, t);
+			} else if (data.deliveryMethod === 'novapost') {
+				if (!data.addressId) {
+					checkRecipient(data, ctx, t);
+					checkPlace(data, ctx, t);
+				}
+			} else {
+				ctx.addIssue({
+					code: 'custom',
+					message: t('chooseDeliveryMethod'),
+					path: ['deliveryMethod'],
+				});
+			}
+
 			if (data.paymentType === 'transfer') {
 				const srlValue = data.SRL?.trim() || '';
 

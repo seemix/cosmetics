@@ -52,47 +52,69 @@ const divisionSchema = z.object({
 	address: z.string().nullish(),
 });
 
+/** Recipient fields; checked by `checkRecipient`, so a form can skip them when they are not used. */
+export const recipientShape = {
+	firstName: z.string(),
+	lastName: z.string(),
+	phone: z.string(),
+};
+
+/** Where the parcel goes; checked by `checkPlace`. */
+export const placeShape = {
+	deliveryType: z.enum(DELIVERY_TYPES),
+	settlement: settlementSchema.nullable(),
+	division: divisionSchema.nullable(),
+	street: z.string(),
+	house: z.string(),
+	apartment: z.string(),
+};
+
+export type RecipientValues = z.infer<z.ZodObject<typeof recipientShape>>;
+export type PlaceValues = z.infer<z.ZodObject<typeof placeShape>>;
+
+const issue = (ctx: z.RefinementCtx, path: string, message: string) =>
+	ctx.addIssue({ code: 'custom', message, path: [path] });
+
+export function checkRecipient(
+	data: RecipientValues,
+	ctx: z.RefinementCtx,
+	t: Translator,
+) {
+	for (const path of ['firstName', 'lastName'] as const) {
+		const value = data[path].trim();
+		if (!value) issue(ctx, path, t('fieldRequired'));
+		else if (value.length < 2) issue(ctx, path, t('fieldTooShort'));
+	}
+	if (!data.phone) issue(ctx, 'phone', t('fieldRequired'));
+	else if (!/^\d{8}$/.test(data.phone))
+		issue(ctx, 'phone', t('phoneMustBe8Digits'));
+}
+
+export function checkPlace(
+	data: PlaceValues,
+	ctx: z.RefinementCtx,
+	t: Translator,
+) {
+	if (!data.settlement) issue(ctx, 'settlement', t('fieldRequired'));
+	if (usesDivision(data.deliveryType)) {
+		if (!divisionFits(data.division, data.deliveryType))
+			issue(ctx, 'division', t('fieldRequired'));
+	} else {
+		if (!data.street.trim()) issue(ctx, 'street', t('fieldRequired'));
+		if (!data.house.trim()) issue(ctx, 'house', t('fieldRequired'));
+	}
+}
+
 export const addressSchema = (t: Translator) =>
 	z
 		.object({
 			label: z.string().trim().max(50, t('fieldTooLong')),
-			firstName: z
-				.string()
-				.trim()
-				.min(1, t('fieldRequired'))
-				.min(2, t('fieldTooShort')),
-			lastName: z
-				.string()
-				.trim()
-				.min(1, t('fieldRequired'))
-				.min(2, t('fieldTooShort')),
-			phone: z
-				.string()
-				.min(1, t('fieldRequired'))
-				.regex(/^\d{8}$/, t('phoneMustBe8Digits')),
-			deliveryType: z.enum(DELIVERY_TYPES),
-			settlement: settlementSchema.nullable(),
-			division: divisionSchema.nullable(),
-			street: z.string().trim(),
-			house: z.string().trim(),
-			apartment: z.string().trim(),
+			...recipientShape,
+			...placeShape,
 		})
 		.superRefine((data, ctx) => {
-			const required = (path: string) =>
-				ctx.addIssue({
-					code: 'custom',
-					message: t('fieldRequired'),
-					path: [path],
-				});
-
-			if (!data.settlement) required('settlement');
-			if (usesDivision(data.deliveryType)) {
-				if (!divisionFits(data.division, data.deliveryType))
-					required('division');
-			} else {
-				if (!data.street) required('street');
-				if (!data.house) required('house');
-			}
+			checkRecipient(data, ctx, t);
+			checkPlace(data, ctx, t);
 		});
 
 export type AddressFormData = z.infer<ReturnType<typeof addressSchema>>;
@@ -144,11 +166,26 @@ export function addressToForm(address: Address): AddressFormData {
  * (the server drops the others on its own, but they are not sent at all).
  */
 export function formToAddress(data: AddressFormData): AddressInput {
-	const base = {
+	return {
 		label: data.label.trim(),
+		...recipientToAddress(data),
+		...placeToAddress(data),
+	};
+}
+
+export function recipientToAddress(data: RecipientValues) {
+	return {
 		firstName: data.firstName.trim(),
 		lastName: data.lastName.trim(),
 		phone: `${assets.phoneCode}${data.phone}`,
+	};
+}
+
+/** The place part of the request body, with the fields of the chosen delivery type only. */
+export function placeToAddress(
+	data: PlaceValues,
+): Omit<AddressInput, 'label' | 'firstName' | 'lastName' | 'phone'> {
+	const base = {
 		deliveryType: data.deliveryType,
 		// Validated by the schema; the cast only narrows `null`.
 		settlement: data.settlement as AddressInput['settlement'],
@@ -163,4 +200,11 @@ export function formToAddress(data: AddressFormData): AddressInput {
 		house: data.house.trim(),
 		apartment: data.apartment.trim(),
 	};
+}
+
+/** Where the parcel goes: the point for a branch or postomat, the street for a courier. */
+export function placeOf(address: Address): string {
+	if (usesDivision(address.deliveryType)) return address.division?.name ?? '';
+	const street = [address.street, address.house].filter(Boolean).join(' ');
+	return address.apartment ? `${street}, ${address.apartment}` : street;
 }
