@@ -231,6 +231,11 @@
   "Shipment": {
     "ttn": "Numărul expedierii Nova Post",
     "status": "Starea livrării",
-    "statusUnknown": "încă necunoscută"
+    "statusUnknown": "nu a fost încă solicitată, apăsați „Actualizează”",
+    "refresh": "Actualizează",
+    "notFoundYet": "Informațiile despre expediere nu au apărut încă. Încercați mai târziu.",
+    "unavailable": "Nova Post nu răspunde acum. Încercați mai târziu.",
+    "unauthorized": "Sesiunea a expirat. Autentificați-vă din nou pentru a actualiza starea.",
+    "refreshFailed": "Starea nu a putut fi actualizată. Încercați mai târziu."
   }
 }
