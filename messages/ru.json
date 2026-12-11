@@ -93,7 +93,8 @@
     "passwordTooShort": "Пароль слишком короткий",
     "fieldRequired": "Обязательное поле",
     "fieldTooShort": "Слишком коротко",
-    "phoneMustBe8Digits": "Введите 8 цифр"
+    "phoneMustBe8Digits": "Введите 8 цифр",
+    "fieldTooLong": "Слишком длинно"
   },
   "Cart": {
     "cart": "Корзина",
@@ -152,7 +153,8 @@
     "account": "Кабинет пользователя",
     "orders": "Заказы",
     "favorites": "Избранное",
-    "profile": "Профиль"
+    "profile": "Профиль",
+    "addresses": "Мои адреса"
   },
   "PromoCodeForm": {
     "promoCode": "промокод",
@@ -166,5 +168,55 @@
     "more": "Дополнительно",
     "ordersHistory": "История заказов",
     "actions": "Акции"
+  },
+  "Addresses": {
+    "title": "Мои адреса",
+    "count": "{count} из {max}",
+    "add": "Добавить адрес",
+    "empty": "У вас пока нет сохранённых адресов",
+    "limitReached": "Можно сохранить не больше трёх адресов. Чтобы добавить новый, удалите один из сохранённых.",
+    "newAddress": "Новый адрес",
+    "editAddress": "Изменение адреса",
+    "label": "Название адреса, например «Дом» (необязательно)",
+    "recipient": "Получатель",
+    "deliveryType": "Способ доставки Nova Post",
+    "type": {
+      "warehouse": "В отделение",
+      "postomat": "В почтомат",
+      "courier": "Курьером на адрес"
+    },
+    "settlement": "Населённый пункт",
+    "settlementPlaceholder": "Начните вводить название",
+    "division": {
+      "warehouse": "Отделение",
+      "postomat": "Почтомат"
+    },
+    "divisionPlaceholder": "Номер, название или адрес",
+    "chooseSettlementFirst": "Сначала выберите населённый пункт",
+    "category": {
+      "PostBranch": "Отделение",
+      "CargoBranch": "Грузовое",
+      "PUDO": "Пункт выдачи партнёра",
+      "Postomat": "Почтомат"
+    },
+    "street": "Улица",
+    "house": "Дом",
+    "apartment": "Квартира (необязательно)",
+    "typeToSearch": "Введите минимум 2 символа",
+    "searching": "Поиск…",
+    "nothingFound": "Ничего не найдено",
+    "novaPostUnavailable": "Nova Post временно недоступна",
+    "loadFailed": "Не удалось загрузить",
+    "retry": "Повторить",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "edit": "Изменить",
+    "delete": "Удалить",
+    "confirmDelete": "Удалить адрес?",
+    "confirmYes": "Да, удалить",
+    "checkFields": "Проверьте выделенные поля",
+    "saveFailed": "Не удалось сохранить адрес. Попробуйте ещё раз.",
+    "deleteFailed": "Не удалось удалить адрес. Попробуйте ещё раз.",
+    "listFailed": "Не удалось загрузить адреса"
   }
 }

@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { FaChalkboardUser } from 'react-icons/fa6';
 import { IoMdHeartEmpty } from 'react-icons/io';
-import { LuClipboardList } from 'react-icons/lu';
+import { LuClipboardList, LuMapPin } from 'react-icons/lu';
 import { MdLogout } from 'react-icons/md';
 import { PiUserCheck } from 'react-icons/pi';
 import { useShallow } from 'zustand/react/shallow';
@@ -45,7 +45,7 @@ export default function AuthUserButton() {
 						exit={{ opacity: 0, y: -6, scale: 0.96 }}
 						transition={{ duration: 0.2 }}
 						className={
-							'absolute -right-20 -top-54 sm:top-7 mt-2 bg-white shadow-md z-12 w-50'
+							'absolute -right-20 -top-64 sm:top-7 mt-2 bg-white shadow-md z-12 w-50'
 						}
 					>
 						<p className={'font-bold m-3'}>
@@ -64,6 +64,13 @@ export default function AuthUserButton() {
 							icon={<FaChalkboardUser size={20} className={'mr-2'} />}
 						>
 							{t('RegisterForm.profile')}
+						</DropdownItem>
+						<DropdownItem
+							href={'/addresses'}
+							onClick={close}
+							icon={<LuMapPin size={20} className={'mr-2'} />}
+						>
+							{t('Account.addresses')}
 						</DropdownItem>
 						<DropdownItem
 							href={'/favorites'}

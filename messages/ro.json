@@ -92,7 +92,8 @@
     "passwordTooShort": "Parola este prea scurtă",
     "fieldRequired": "Câmp obligatoriu",
     "fieldTooShort": "Prea scurt",
-    "phoneMustBe8Digits": "Introduceți 8 cifre"
+    "phoneMustBe8Digits": "Introduceți 8 cifre",
+    "fieldTooLong": "Prea lung"
   },
   "Cart": {
     "cart": "Coş",
@@ -151,7 +152,8 @@
     "account": "Contul utilizatorului",
     "orders": "Comenzile",
     "favorites": "Favorite",
-    "profile": "Profil"
+    "profile": "Profil",
+    "addresses": "Adresele mele"
   },
   "PromoCodeForm": {
     "promoCode": "cod promoțional",
@@ -165,5 +167,55 @@
     "more": "Suplimentar",
     "ordersHistory": "Istoric comenzi",
     "actions": "Promoții"
+  },
+  "Addresses": {
+    "title": "Adresele mele",
+    "count": "{count} din {max}",
+    "add": "Adaugă adresă",
+    "empty": "Nu aveți încă adrese salvate",
+    "limitReached": "Puteți salva cel mult trei adrese. Pentru a adăuga una nouă, ștergeți una dintre cele salvate.",
+    "newAddress": "Adresă nouă",
+    "editAddress": "Modificarea adresei",
+    "label": "Denumirea adresei, de exemplu „Acasă” (opțional)",
+    "recipient": "Destinatar",
+    "deliveryType": "Modalitatea de livrare Nova Post",
+    "type": {
+      "warehouse": "La oficiu",
+      "postomat": "La poștomat",
+      "courier": "Prin curier la adresă"
+    },
+    "settlement": "Localitatea",
+    "settlementPlaceholder": "Începeți să tastați denumirea",
+    "division": {
+      "warehouse": "Oficiu",
+      "postomat": "Poștomat"
+    },
+    "divisionPlaceholder": "Număr, denumire sau adresă",
+    "chooseSettlementFirst": "Mai întâi alegeți localitatea",
+    "category": {
+      "PostBranch": "Oficiu poștal",
+      "CargoBranch": "Oficiu de marfă",
+      "PUDO": "Punct de ridicare partener",
+      "Postomat": "Poștomat"
+    },
+    "street": "Strada",
+    "house": "Nr. casei",
+    "apartment": "Apartament (opțional)",
+    "typeToSearch": "Introduceți cel puțin 2 caractere",
+    "searching": "Căutare…",
+    "nothingFound": "Nu s-a găsit nimic",
+    "novaPostUnavailable": "Nova Post este temporar indisponibilă",
+    "loadFailed": "Nu s-a putut încărca",
+    "retry": "Reîncercați",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "edit": "Modifică",
+    "delete": "Șterge",
+    "confirmDelete": "Ștergeți adresa?",
+    "confirmYes": "Da, șterge",
+    "checkFields": "Verificați câmpurile marcate",
+    "saveFailed": "Adresa nu a putut fi salvată. Încercați din nou.",
+    "deleteFailed": "Adresa nu a putut fi ștearsă. Încercați din nou.",
+    "listFailed": "Nu s-au putut încărca adresele"
   }
 }
