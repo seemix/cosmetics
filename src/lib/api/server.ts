@@ -22,6 +22,8 @@ export type ServerFetchOptions = {
 	method?: 'GET' | 'POST';
 	/** API root, `env.apiUrl` by default. */
 	baseUrl?: string;
+	/** Sent as `Accept-Language`: the backend translates its own texts (e.g. shipment statuses) by it. */
+	language?: string;
 };
 
 /**
@@ -36,6 +38,7 @@ export async function serverFetch<T>(
 		revalidate,
 		method = 'GET',
 		baseUrl = env.apiUrl,
+		language,
 	}: ServerFetchOptions = {},
 ): Promise<T | null> {
 	const url = new URL(`${baseUrl}/${path}`);
@@ -45,6 +48,7 @@ export async function serverFetch<T>(
 
 	const headers: HeadersInit = {};
 	if (withCookies) headers.Cookie = (await cookies()).toString();
+	if (language) headers['Accept-Language'] = language;
 
 	const res = await fetch(url, {
 		method,

@@ -46,4 +46,13 @@ export interface IOrder {
 	status?: OrderStatus | (string & {});
 	items: OrderItemType[];
 	shippingAddress: IShippingAddress;
+	/** Nova Post shipment; `ttn: null` until the manager enters the number. */
+	shipment?: OrderShipment | null;
 }
+
+/** Shipment of an order in `GET /orders/my` (backend contract, section 6). */
+export type OrderShipment = {
+	ttn: string | null;
+	/** In the request language; null until the status was requested. */
+	statusText: string | null;
+};

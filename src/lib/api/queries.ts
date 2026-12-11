@@ -188,6 +188,8 @@ export async function listSlugs(
 export const getMyOrders = cache(async (locale: string) => {
 	const res = await serverFetch<OrdersResponse>('orders/my', {
 		params: { locale },
+		// Shipment statuses come translated by this header.
+		language: locale,
 		withCookies: true,
 	});
 	return res?.docs ?? [];

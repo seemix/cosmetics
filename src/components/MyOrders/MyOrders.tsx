@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
+import OrderShipmentInfo from '@/components/MyOrders/OrderShipmentInfo';
 import SingleOrderItem from '@/components/MyOrders/SingleOrderItem';
 import { assets } from '@/config/assets';
 import { getOrderStatusView } from '@/lib/orderStatus';
@@ -78,6 +79,9 @@ export default function MyOrders({ orders }: { orders: IOrder[] }) {
 							<p className={'px-4 pt-2 text-sm text-amber-700'}>
 								{tStatus(status.hintKey)}
 							</p>
+						)}
+						{order.shipment?.ttn && (
+							<OrderShipmentInfo orderId={order.id} shipment={order.shipment} />
 						)}
 
 						<AnimatePresence initial={false}>
