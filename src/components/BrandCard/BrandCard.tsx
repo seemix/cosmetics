@@ -14,13 +14,15 @@ export default function BrandCard({ brand }: { brand: IBrand }) {
 		>
 			<Link href={`/brand/${slug}`}>
 				<div className={'w-full aspect-[30/9] relative'}>
-					<Image
-						src={`${backendUrl}${logo.url}`}
-						alt={logo.alt}
-						fill
-						sizes={'190px'}
-						className={'object-cover'}
-					/>
+					{logo?.url && (
+						<Image
+							src={`${backendUrl}${logo.url}`}
+							alt={logo.alt}
+							fill
+							sizes={'190px'}
+							className={'object-cover'}
+						/>
+					)}
 				</div>
 			</Link>
 			<h3 className={'text-center text-base sm:text-md mt-5 mb-3'}>{title}</h3>

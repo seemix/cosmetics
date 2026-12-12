@@ -4,7 +4,7 @@ export interface IBrand {
 	id: string;
 	title: string;
 	slug: string;
-	logo: {
+	logo?: {
 		alt: string;
 		sizes: {
 			thumbnail: { url?: string };

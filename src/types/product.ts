@@ -46,7 +46,7 @@ export interface IProduct {
 	bestSeller?: boolean;
 	description?: SerializedEditorState;
 	brand?: {
-		logo: {
+		logo?: {
 			url: string;
 		};
 		slug: string;

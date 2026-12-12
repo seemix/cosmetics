@@ -14,7 +14,7 @@ export default function ContentAccordion({
 	logo,
 }: {
 	content?: SerializedEditorState;
-	logo: string;
+	logo?: string;
 }) {
 	const t = useTranslations('Catalog');
 	const [isOpen, setIsOpen] = useState(false);
@@ -35,15 +35,17 @@ export default function ContentAccordion({
 				'w-full mx-auto max-w-full border-1 border-gray-300 p-3 bg-white'
 			}
 		>
-			<div className={'flex justify-center'}>
-				<Image
-					alt={'brand-logo'}
-					src={`${assets.backendUrl}${logo}`}
-					width={220}
-					height={124}
-					className={'aspect-video object-cover'}
-				/>
-			</div>
+			{logo && (
+				<div className={'flex justify-center'}>
+					<Image
+						alt={'brand-logo'}
+						src={`${assets.backendUrl}${logo}`}
+						width={220}
+						height={124}
+						className={'aspect-video object-cover'}
+					/>
+				</div>
+			)}
 
 			<div className={'max-w-none break-words'}>
 				{!hasMoreContent ? (

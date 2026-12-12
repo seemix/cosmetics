@@ -45,8 +45,8 @@ export default async function BrandPage(props: PageProps<{ slug: string }>) {
 
 	return (
 		<div className={'w-full flex max-w-[1100px] p-4 flex-col gap-3'}>
-			{brand && (
-				<ContentAccordion content={brand.description} logo={brand.logo.url} />
+			{brand && (brand.logo?.url || brand.description) && (
+				<ContentAccordion content={brand.description} logo={brand.logo?.url} />
 			)}
 			{products.length > 0 && (
 				<div

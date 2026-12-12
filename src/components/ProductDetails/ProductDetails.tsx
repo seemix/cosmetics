@@ -67,18 +67,20 @@ export default function ProductDetails({ product }: { product: IProduct }) {
 							{subtitle}
 						</h3>
 					</div>
-					<Link
-						href={`/brand/${brand?.slug}`}
-						className={'w-28 aspect-video relative'}
-					>
-						<Image
-							className={'object-cover object-center fixed'}
-							src={backendUrl + brand?.logo.url}
-							alt={'brand logo'}
-							fill
-							sizes={'112px'}
-						/>
-					</Link>
+					{brand?.logo?.url && (
+						<Link
+							href={`/brand/${brand?.slug}`}
+							className={'w-28 aspect-video relative'}
+						>
+							<Image
+								className={'object-cover object-center fixed'}
+								src={backendUrl + brand.logo.url}
+								alt={'brand logo'}
+								fill
+								sizes={'112px'}
+							/>
+						</Link>
+					)}
 				</div>
 				<h4 className={'text-lg text-gray-500 leading-10'}>
 					{t('article')}: {article}
