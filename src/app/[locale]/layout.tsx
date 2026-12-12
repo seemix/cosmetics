@@ -9,6 +9,7 @@ import Header from '@/components/Header/Header';
 import HeaderLogo from '@/components/Header/HeaderLogo';
 import { MenuProvider } from '@/components/Menu/MenuContext';
 import ModalWindow from '@/components/ModalWindow/ModalWindow';
+import ScrollToTop from '@/components/ScrollToTop/ScrollToTop';
 import { routing } from '@/i18n/routing';
 import { getMenu } from '@/lib/api/queries';
 import { getSiteMetadata } from '@/lib/seo/getHomeMetadata';
@@ -66,6 +67,7 @@ export default async function LocaleLayout({
 								{children}
 							</main>
 							<Footer />
+							<ScrollToTop />
 							<ModalWindow />
 						</MenuProvider>
 					</NextIntlClientProvider>

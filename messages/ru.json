@@ -1,4 +1,7 @@
 {
+  "ScrollToTop": {
+    "label": "Наверх"
+  },
   "Header": {
     "search": "поиск",
     "Search": "Поиск",
