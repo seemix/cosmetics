@@ -5,7 +5,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { MdOutlineCheckBox } from 'react-icons/md';
+import {
+	MdOutlineCheckBox,
+	MdOutlineCheckBoxOutlineBlank,
+} from 'react-icons/md';
 import { useShallow } from 'zustand/react/shallow';
 import { placeOf } from '@/components/AddressForm/addressSchema';
 import PlaceFields from '@/components/AddressForm/PlaceFields';
@@ -21,6 +24,7 @@ import {
 	prefillShipping,
 	shippingFieldOf,
 } from '@/components/CheckoutForm/checkoutShipping';
+import ChoiceTile from '@/components/ChoiceTile/ChoiceTile';
 import FormInput from '@/components/FormInput/FormInput';
 import Loader from '@/components/Loader/Loader';
 import { useRouter } from '@/i18n/navigation';
@@ -33,15 +37,6 @@ import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
 import { useCheckoutStore } from '@/stores/checkout.store';
 import type { Address, DefaultAddress } from '@/types/address';
-
-const choiceClass = (checked: boolean, invalid: boolean) =>
-	`w-full border p-3 text-sm transition-all duration-300 flex items-center justify-center text-center relative ${
-		invalid
-			? 'border-red-500 bg-red-50'
-			: checked
-				? 'border-black text-black'
-				: 'bg-transparent border-gray-300 text-gray-600 hover:text-[var(--main)] hover:border-[var(--main)]'
-	}`;
 
 const addressOptionClass = (checked: boolean) =>
 	`flex gap-3 border p-3 text-sm cursor-pointer transition-colors ${
@@ -130,6 +125,9 @@ export default function CheckoutForm() {
 			return;
 		}
 
+		// The field is hidden for a signed-in customer, so fill it before the addresses load.
+		setValue('email', profile.email ?? '');
+
 		let cancelled = false;
 		const apply = (list: Address[], defaults: DefaultAddress | null) => {
 			if (cancelled) return;
@@ -189,6 +187,7 @@ export default function CheckoutForm() {
 	const selectedPayment = watch('paymentType');
 	const deliveryMethod = watch('deliveryMethod');
 	const addressId = watch('addressId');
+	const saveAddress = watch('saveAddress');
 	const canSave = Boolean(user) && savedAddresses.length < MAX_ADDRESSES;
 
 	const onSubmit = (data: CheckoutFormData) => {
@@ -216,17 +215,18 @@ export default function CheckoutForm() {
 				noValidate
 			>
 				<div className={'flex flex-col gap-3'}>
-					{/* Email */}
-					<div className={'md:w-1/2'}>
-						<FormInput
-							label={'Email'}
-							register={register('email')}
-							id={'email'}
-							type={'email'}
-							error={errors.email}
-							readOnly={!!user?.email}
-						/>
-					</div>
+					{/* Email: only a guest types it; a signed-in customer's comes from the account. */}
+					{!user?.email && (
+						<div className={'md:w-1/2'}>
+							<FormInput
+								label={'Email'}
+								register={register('email')}
+								id={'email'}
+								type={'email'}
+								error={errors.email}
+							/>
+						</div>
+					)}
 
 					{/* Delivery method (Q21) */}
 					<fieldset>
@@ -235,32 +235,18 @@ export default function CheckoutForm() {
 						</legend>
 						<div className={'grid grid-cols-1 md:grid-cols-2 gap-2'}>
 							{DELIVERY_METHODS.map((method) => (
-								<label key={method} className={'w-full cursor-pointer'}>
-									<input
-										type={'radio'}
-										value={method}
-										{...register('deliveryMethod')}
-										className={'sr-only'}
-									/>
-									<div
-										className={choiceClass(
-											deliveryMethod === method,
-											Boolean(errors.deliveryMethod),
-										)}
-									>
-										<span className={'text-xs'}>
-											{method === 'novapost'
-												? t('Checkout.methodNovaPost')
-												: t('Checkout.methodOther')}
-										</span>
-										{deliveryMethod === method && (
-											<MdOutlineCheckBox
-												size={20}
-												className={'ml-2 absolute top-1 right-0 w-8'}
-											/>
-										)}
-									</div>
-								</label>
+								<ChoiceTile
+									key={method}
+									value={method}
+									{...register('deliveryMethod')}
+									label={
+										method === 'novapost'
+											? t('Checkout.methodNovaPost')
+											: t('Checkout.methodOther')
+									}
+									checked={deliveryMethod === method}
+									invalid={Boolean(errors.deliveryMethod)}
+								/>
 							))}
 						</div>
 						<div className={'h-4'}>
@@ -346,7 +332,19 @@ export default function CheckoutForm() {
 												'flex items-center gap-2 text-sm cursor-pointer mb-2'
 											}
 										>
-											<input type={'checkbox'} {...register('saveAddress')} />
+											<input
+												type={'checkbox'}
+												{...register('saveAddress')}
+												className={'peer sr-only'}
+											/>
+											{/* Same icons as on the tiles; the ring shows keyboard focus. */}
+											<span className={'peer-focus-visible:outline-2'}>
+												{saveAddress ? (
+													<MdOutlineCheckBox size={20} />
+												) : (
+													<MdOutlineCheckBoxOutlineBlank size={20} />
+												)}
+											</span>
 											{t('Checkout.saveAddress')}
 										</label>
 									)}
@@ -365,39 +363,20 @@ export default function CheckoutForm() {
 						</label>
 
 						<div className={'grid grid-cols-1 md:grid-cols-2 gap-2'}>
-							{['cash', 'transfer'].map((method) => {
-								const isChecked = selectedPayment === method;
-
-								return (
-									<label key={method} className={'w-full cursor-pointer'}>
-										<input
-											type={'radio'}
-											value={method}
-											{...register('paymentType')}
-											className={'sr-only'}
-										/>
-
-										<div
-											className={choiceClass(
-												isChecked,
-												Boolean(errors.paymentType),
-											)}
-										>
-											<span className={'text-xs'}>
-												{method === 'cash'
-													? t('Checkout.cashCourier')
-													: t('Checkout.transfer')}
-											</span>
-											{isChecked && (
-												<MdOutlineCheckBox
-													size={20}
-													className={'ml-2 absolute top-1 right-0 w-8'}
-												/>
-											)}
-										</div>
-									</label>
-								);
-							})}
+							{['cash', 'transfer'].map((method) => (
+								<ChoiceTile
+									key={method}
+									value={method}
+									{...register('paymentType')}
+									label={
+										method === 'cash'
+											? t('Checkout.cashCourier')
+											: t('Checkout.transfer')
+									}
+									checked={selectedPayment === method}
+									invalid={Boolean(errors.paymentType)}
+								/>
+							))}
 						</div>
 
 						<div className={'h-4'}>

@@ -26,6 +26,12 @@ body {
 	letter-spacing: 0.06em;
 }
 
+/* Native radios and checkboxes follow the site's black instead of the browser's blue. */
+input[type="radio"],
+input[type="checkbox"] {
+	accent-color: var(--black);
+}
+
 /* `.simple-button` is excluded here instead of overriding the transform with `!important`. */
 button:not(.simple-button):active {
 	transform: translateY(2px) scale(0.99);

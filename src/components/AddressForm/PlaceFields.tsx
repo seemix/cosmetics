@@ -9,6 +9,7 @@ import {
 	type PlaceValues,
 	usesDivision,
 } from '@/components/AddressForm/addressSchema';
+import ChoiceTile from '@/components/ChoiceTile/ChoiceTile';
 import FormInput from '@/components/FormInput/FormInput';
 import NovaPostAutocomplete from '@/components/NovaPostAutocomplete/NovaPostAutocomplete';
 import { searchDivisions, searchSettlements } from '@/lib/api/addresses';
@@ -53,25 +54,21 @@ export default function PlaceFields({ idPrefix }: { idPrefix: string }) {
 				<legend className={'text-sm font-medium mb-2'}>
 					{t('deliveryType')}
 				</legend>
-				<div className={'flex flex-wrap gap-x-6 gap-y-2'}>
+				<div className={'grid grid-cols-1 md:grid-cols-3 gap-2'}>
 					{DELIVERY_TYPES.map((type) => (
-						<label
+						<ChoiceTile
 							key={type}
-							className={'flex items-center gap-2 text-sm cursor-pointer'}
-						>
-							<input
-								type={'radio'}
-								value={type}
-								{...register('deliveryType', {
-									onChange: () => {
-										if (!divisionFits(getValues('division'), type)) {
-											setValue('division', null);
-										}
-									},
-								})}
-							/>
-							{t(`type.${type}`)}
-						</label>
+							value={type}
+							{...register('deliveryType', {
+								onChange: () => {
+									if (!divisionFits(getValues('division'), type)) {
+										setValue('division', null);
+									}
+								},
+							})}
+							label={t(`type.${type}`)}
+							checked={deliveryType === type}
+						/>
 					))}
 				</div>
 			</fieldset>
@@ -152,8 +149,8 @@ export default function PlaceFields({ idPrefix }: { idPrefix: string }) {
 					)}
 				/>
 			) : (
-				<div className={'grid grid-cols-1 md:grid-cols-4 gap-x-5'}>
-					<div className={'md:col-span-2'}>
+				<div className={'grid grid-cols-1 md:grid-cols-6 gap-x-5'}>
+					<div className={'md:col-span-3'}>
 						<FormInput
 							label={t('street')}
 							register={register('street')}
@@ -167,12 +164,15 @@ export default function PlaceFields({ idPrefix }: { idPrefix: string }) {
 						id={`${idPrefix}-house`}
 						error={errors.house}
 					/>
-					<FormInput
-						label={t('apartment')}
-						register={register('apartment')}
-						id={`${idPrefix}-apartment`}
-						error={errors.apartment}
-					/>
+					{/* Wider than the house number so that its label fits on one line. */}
+					<div className={'md:col-span-2'}>
+						<FormInput
+							label={t('apartment')}
+							register={register('apartment')}
+							id={`${idPrefix}-apartment`}
+							error={errors.apartment}
+						/>
+					</div>
 				</div>
 			)}
 		</>

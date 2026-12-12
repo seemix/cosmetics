@@ -141,7 +141,7 @@
     "freeShippingThreshold": "la comenzi de peste {amount} lei",
     "deliveryMethod": "Modalitatea de livrare",
     "methodNovaPost": "Nova Post",
-    "methodOther": "Altă modalitate (se convine cu managerul)",
+    "methodOther": "Altă modalitate",
     "otherHint": "Managerul vă va contacta pentru a conveni asupra livrării. Dorințele le puteți scrie în comentariu.",
     "shippingAddress": "Adresa de livrare",
     "newAddress": "Adresă nouă",

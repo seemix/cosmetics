@@ -142,7 +142,7 @@
     "freeShippingThreshold": "при заказе на сумму от {amount} леев",
     "deliveryMethod": "Способ доставки",
     "methodNovaPost": "Nova Post",
-    "methodOther": "Другой способ (согласуется с менеджером)",
+    "methodOther": "Другой способ",
     "otherHint": "Менеджер свяжется с вами, чтобы договориться о доставке. Пожелания можно написать в комментарии.",
     "shippingAddress": "Адрес доставки",
     "newAddress": "Новый адрес",
