@@ -11,6 +11,10 @@
     "login": "Вход",
     "register": "Регистрация"
   },
+  "CatalogStart": {
+    "categories": "Категории",
+    "actions": "Акции"
+  },
   "CatalogMenu": {
     "hair": "Волосы",
     "beard": "Борода",

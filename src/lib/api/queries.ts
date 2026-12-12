@@ -124,6 +124,20 @@ export const getBestsellers = cache(async (locale: string) => {
 	return res ?? EMPTY_PRODUCT_LIST;
 });
 
+// A backend without this endpoint yet, or a failed request, only hides the section.
+export const getActionProducts = cache(async (locale: string) => {
+	try {
+		const res = await serverFetch<ProductListResponse>('products/action', {
+			params: { locale },
+			withCookies: true,
+		});
+		return res?.products ? res : EMPTY_PRODUCT_LIST;
+	} catch (error) {
+		console.error('Failed to load the promotional products', error);
+		return EMPTY_PRODUCT_LIST;
+	}
+});
+
 export const getProduct = cache(async (slug: string, locale: string) =>
 	serverFetch<IProduct>(`products/${slug}`, {
 		params: { locale },

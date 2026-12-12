@@ -11,6 +11,10 @@
     "login": "Login",
     "register": "Înregistrare"
   },
+  "CatalogStart": {
+    "categories": "Categorii",
+    "actions": "Promoții"
+  },
   "CatalogMenu": {
     "hair": "Păr",
     "beard": "Barbă",
