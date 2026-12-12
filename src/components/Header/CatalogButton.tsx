@@ -61,7 +61,7 @@ export default function CatalogButton() {
 				onClick={() => setOpen((v) => !v)}
 				className={`flex items-center gap-2 h-11 px-4 cursor-pointer font-semibold uppercase
 				            tracking-[0.05em] transition-colors duration-300
-				            border ${open ? 'bg-[var(--main)] text-white border-[var(--main)]' : 'bg-transparent text-black border-black hover:bg-[var(--main)] hover:text-white hover:border-[var(--main)]'}`}
+				            ${open ? 'bg-[var(--main)] text-white' : 'bg-transparent text-black hover:bg-[var(--main)] hover:text-white'}`}
 			>
 				{open ? <LuX size={20} /> : <LuLayoutGrid size={20} />}
 				{t('Header.catalog')}
