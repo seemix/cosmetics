@@ -2,17 +2,22 @@ import { getTranslations } from 'next-intl/server';
 
 import BreadCrumbs from '@/components/BreadCrumbs/BreadCrumbs';
 import MyOrders from '@/components/MyOrders/MyOrders';
+import Pagination from '@/components/Pagination/Pagination';
 import { getMyOrders } from '@/lib/api/queries';
-import type { PageProps } from '@/types/page-props';
+import { firstParam, type PageProps } from '@/types/page-props';
 
 export default async function OrdersPage(props: PageProps) {
 	const { locale } = await props.params;
+	const searchParams = await props.searchParams;
 	const t = await getTranslations('Account');
 	const breadCrumbs = [
 		{ id: '0', title: t('account'), href: '/profile' },
 		{ id: '1', title: t('orders') },
 	];
-	const orders = await getMyOrders(locale);
+	const { orders, pagination } = await getMyOrders(
+		locale,
+		firstParam(searchParams.page),
+	);
 
 	return (
 		<div
@@ -22,6 +27,7 @@ export default async function OrdersPage(props: PageProps) {
 		>
 			<BreadCrumbs breadcrumbs={breadCrumbs} />
 			<MyOrders orders={orders} />
+			{pagination.totalPages > 1 && <Pagination pagination={pagination} />}
 		</div>
 	);
 }

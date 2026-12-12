@@ -230,6 +230,9 @@
   },
   "Shipment": {
     "ttn": "Numărul expedierii Nova Post",
+    "copy": "Apăsați pentru a copia numărul",
+    "copied": "Copiat",
+    "copyFailed": "Nu s-a putut copia",
     "status": "Starea livrării",
     "statusUnknown": "nu a fost încă solicitată, apăsați „Actualizează”",
     "refresh": "Actualizează",

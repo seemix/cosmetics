@@ -10,6 +10,7 @@ import type {
 	UserResponse,
 } from '@/types/api';
 import type { IBrand } from '@/types/brand';
+import type { PaginationProps } from '@/types/pagination';
 import type { PostCard } from '@/types/post-card';
 import type { IProduct } from '@/types/product';
 
@@ -28,6 +29,15 @@ const EMPTY_PRODUCT_LIST: ProductListResponse = {
 		hasPrevPage: false,
 		hasNextPage: false,
 	},
+};
+
+const EMPTY_ORDERS_PAGINATION: PaginationProps = {
+	page: 1,
+	limit: 10,
+	totalPages: 0,
+	totalDocs: 0,
+	hasPrevPage: false,
+	hasNextPage: false,
 };
 
 export type ContentPage = {
@@ -185,14 +195,16 @@ export async function listSlugs(
 	}
 }
 
-export const getMyOrders = cache(async (locale: string) => {
+export const getMyOrders = cache(async (locale: string, page?: string) => {
 	const res = await serverFetch<OrdersResponse>('orders/my', {
-		params: { locale },
+		params: { locale, page },
 		// Shipment statuses come translated by this header.
 		language: locale,
 		withCookies: true,
 	});
-	return res?.docs ?? [];
+	if (!res) return { orders: [], pagination: EMPTY_ORDERS_PAGINATION };
+	const { docs, ...pagination } = res;
+	return { orders: docs, pagination };
 });
 
 export const getCurrentUser = cache(async () => {
