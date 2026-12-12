@@ -1,11 +1,9 @@
 import BurgerButton from '@/components/Header/BurgerButton';
 import CartButton from '@/components/Header/CartButton';
 import CatalogButton from '@/components/Header/CatalogButton';
-import FavoritesButton from '@/components/Header/FavoritesButton';
 import LanguageSwitcher from '@/components/Header/LanguageSwitcher';
 import Logo from '@/components/Header/Logo';
 import SearchBar from '@/components/Header/SearchBar';
-import SearchField from '@/components/Header/SearchField';
 import SocialIcons from '@/components/Header/SocialIcons';
 import UserButtonWrapper from '@/components/Header/UserButtonWrapper';
 import HeadMenu from '@/components/Menu/HeadMenu';
@@ -42,21 +40,14 @@ export default function Header() {
 					<div className={'hidden sm:block shrink-0'}>
 						<Logo />
 					</div>
-					{/* Desktop: catalog button + inline search. */}
+					{/* Desktop: catalog button. */}
 					<div className={'hidden md:block shrink-0'}>
 						<CatalogButton />
 					</div>
-					{/* The field is centred in the free space, so its left and right gaps match. */}
-					<div className={'hidden md:block flex-1 min-w-0'}>
-						<div className={'max-w-md mx-auto'}>
-							<SearchField />
-						</div>
-					</div>
-					<div className={'flex items-center gap-8 sm:gap-5 shrink-0'}>
-						<div className={'flex md:hidden'}>
-							<SearchBar />
-						</div>
-						<FavoritesButton />
+					<div
+						className={'flex items-center gap-8 sm:gap-5 shrink-0 md:ml-auto'}
+					>
+						<SearchBar />
 						<UserButtonWrapper />
 						<CartButton />
 					</div>
