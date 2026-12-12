@@ -86,7 +86,7 @@ export default async function Footer() {
 			</div>
 			<div
 				className={
-					'p-1 bg-foreground flex justify-center text-gray-500 text-xs'
+					'p-1 bg-foreground flex justify-center text-gray-500 text-[.7em]'
 				}
 			>
 				Next Level Shop © {new Date().getFullYear()}
