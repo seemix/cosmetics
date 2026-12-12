@@ -22,6 +22,7 @@
 }
 
 body {
+	color: var(--black);
 	background: var(--background);
 	letter-spacing: 0.06em;
 }

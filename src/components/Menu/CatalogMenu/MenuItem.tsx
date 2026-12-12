@@ -105,7 +105,7 @@ export default function MenuItem({
 					if (e.key === 'Escape') setOpenItem(null);
 				}}
 				animate={{
-					color: isOpen ? 'var(--main)' : '#000000',
+					color: isOpen ? 'var(--main)' : 'var(--black)',
 				}}
 				whileHover={{
 					color: 'var(--main)',
@@ -138,7 +138,7 @@ export default function MenuItem({
 				</AnimatePresence>
 				<motion.span
 					animate={{
-						color: isOpen ? 'var(--main)' : '#000000',
+						color: isOpen ? 'var(--main)' : 'var(--black)',
 					}}
 					whileHover={{
 						color: 'var(--main)',
