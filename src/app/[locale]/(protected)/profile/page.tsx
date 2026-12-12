@@ -5,7 +5,7 @@ import ProfileForm from '@/components/ProfileForm/ProfileForm';
 export default async function ProfilePage() {
 	const t = await getTranslations('Account');
 	const breadCrumbs = [
-		{ id: '0', title: t('account') },
+		{ id: '0', title: t('account'), href: '/account' },
 		{ id: '1', title: t('profile') },
 	];
 

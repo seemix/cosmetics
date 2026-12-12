@@ -5,7 +5,7 @@ import MyAddresses from '@/components/MyAddresses/MyAddresses';
 export default async function AddressesPage() {
 	const t = await getTranslations('Account');
 	const breadCrumbs = [
-		{ id: '0', title: t('account'), href: '/profile' },
+		{ id: '0', title: t('account'), href: '/account' },
 		{ id: '1', title: t('addresses') },
 	];
 

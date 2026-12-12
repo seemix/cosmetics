@@ -6,6 +6,7 @@ import { routing } from '@/i18n/routing';
 // Search results are kept out of the index with a noindex tag instead, which crawlers must be able to read.
 const privatePaths = [
 	'/checkout',
+	'/account',
 	'/orders',
 	'/profile',
 	'/addresses',
