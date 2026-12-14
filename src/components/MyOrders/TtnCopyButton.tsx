@@ -8,12 +8,12 @@ type CopyState = 'idle' | 'copied' | 'failed';
 /** Nova Post mark (same as in the admin order list). */
 function NovaPostIcon() {
 	return (
-		<svg viewBox={'0 0 24 24'} width={18} height={18} aria-hidden>
-			<rect width={24} height={24} rx={4} fill={'#da291c'} />
+		<svg viewBox={'40 40 400 400'} width={18} height={18} aria-hidden>
+			<rect x={40} y={40} width={400} height={400} rx={64} fill={'#fff'} />
 			<path
-				fill={'#fff'}
+				fill={'#da291c'}
 				d={
-					'M12 3l5 5h-3v3h-4V8H7zM12 21l-5-5h3v-3h4v3h3zM3 12l4-4v8zM21 12l-4 4V8z'
+					'M205 213v-85h-42l65-65q12-11 24 0l65 65h-42v85zM205 267v85h-42l65 65q12 11 24 0l65-65h-42v-85zM128 173v134l-61-56q-11-11 0-22zM352 173v134l61-56q11-11 0-22z'
 				}
 			/>
 		</svg>
