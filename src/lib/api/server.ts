@@ -47,7 +47,11 @@ export async function serverFetch<T>(
 	}
 
 	const headers: HeadersInit = {};
-	if (withCookies) headers.Cookie = (await cookies()).toString();
+	if (withCookies) {
+		headers.Cookie = (await cookies()).toString();
+		// Payload ignores the session cookie when a request has neither `Origin` nor `Sec-Fetch-Site`.
+		headers.Origin = env.siteUrl;
+	}
 	if (language) headers['Accept-Language'] = language;
 
 	const res = await fetch(url, {
