@@ -22,12 +22,12 @@ export default function Header() {
 			</div>
 			<header
 				className={
-					'relative sm:sticky sm:top-0 sm:z-20 bg-foreground w-full py-3 px-6 text-black border-t border-gray-300 sm:border-t-0'
+					'relative sm:sticky sm:top-0 sm:z-20 bg-foreground w-full py-3 md:py-1 px-6 text-black border-t border-gray-300 sm:border-t-0'
 				}
 			>
 				<div
 					className={
-						'flex items-center justify-between gap-4 lg:gap-6 max-w-[1200px] w-full mx-auto'
+						'flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 lg:gap-6 max-w-[1200px] w-full mx-auto'
 					}
 				>
 					{/* Mobile / tablet: burger (+ language on phones). */}
@@ -37,15 +37,17 @@ export default function Header() {
 							<LanguageSwitcher />
 						</div>
 					</div>
+					{/* Desktop: catalog on the left, logo in the centre, buttons on the right. */}
+					<div className={'hidden md:block justify-self-start'}>
+						<CatalogButton />
+					</div>
 					<div className={'hidden sm:block shrink-0'}>
 						<Logo />
 					</div>
-					{/* Desktop: catalog button. */}
-					<div className={'hidden md:block shrink-0'}>
-						<CatalogButton />
-					</div>
 					<div
-						className={'flex items-center gap-8 sm:gap-5 shrink-0 md:ml-auto'}
+						className={
+							'flex items-center gap-8 sm:gap-5 shrink-0 justify-self-end'
+						}
 					>
 						<SearchBar />
 						<UserButtonWrapper />
