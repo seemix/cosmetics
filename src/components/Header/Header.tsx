@@ -22,12 +22,13 @@ export default function Header() {
 			</div>
 			<header
 				className={
-					'relative sm:sticky sm:top-0 sm:z-20 bg-foreground w-full py-3 md:py-1 px-6 text-black border-t border-gray-300 sm:border-t-0'
+					'relative sm:sticky sm:top-0 sm:z-20 bg-foreground w-full py-3 md:py-1.5 px-6 md:px-0 text-black border-t border-gray-300 sm:border-t-0'
 				}
 			>
+				{/* Desktop: as wide as the page content; the catalog button has its own left padding. */}
 				<div
 					className={
-						'flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 lg:gap-6 max-w-[1200px] w-full mx-auto'
+						'flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 lg:gap-6 max-w-[1200px] md:max-w-[1100px] w-full mx-auto'
 					}
 				>
 					{/* Mobile / tablet: burger (+ language on phones). */}
@@ -46,7 +47,7 @@ export default function Header() {
 					</div>
 					<div
 						className={
-							'flex items-center gap-8 sm:gap-5 shrink-0 justify-self-end'
+							'flex items-center gap-8 sm:gap-5 shrink-0 justify-self-end md:mr-4'
 						}
 					>
 						<SearchBar />

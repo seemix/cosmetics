@@ -90,8 +90,8 @@ export default function CatalogButton() {
 							animate={{ y: 0 }}
 							exit={{ y: -12 }}
 							transition={{ duration: 0.25 }}
-							className={`relative mx-auto max-w-[1200px] bg-white shadow-lg grid
-							            grid-cols-[260px_1fr] max-h-[70dvh] overflow-hidden`}
+							className={`relative ml-[max(0px,calc((100%-1100px)/2))] max-w-[740px] bg-white shadow-lg grid
+							            grid-cols-[240px_1fr] max-h-[70dvh] overflow-hidden`}
 						>
 							<ul
 								className={
@@ -100,22 +100,37 @@ export default function CatalogButton() {
 							>
 								{items.map((item) => {
 									const isActive = item.id === active?.id;
+									const itemProps = {
+										onMouseEnter: () => setActiveId(item.id),
+										onFocus: () => setActiveId(item.id),
+										className: `w-full flex items-center justify-between px-5 py-3 text-left
+	            cursor-pointer uppercase font-semibold tracking-[0.05em]
+	            transition-colors duration-200
+	            ${isActive ? 'bg-white text-[var(--main)]' : 'text-black hover:text-[var(--main)]'}`,
+									};
+									const content = (
+										<>
+											{item.title}
+											<LuChevronRight size={18} />
+										</>
+									);
 									return (
 										<li key={item.id}>
-											<button
-												type={'button'}
-												onMouseEnter={() => setActiveId(item.id)}
-												onFocus={() => setActiveId(item.id)}
-												onClick={() => setActiveId(item.id)}
-												aria-current={isActive ? 'true' : undefined}
-												className={`w-full flex items-center justify-between px-5 py-3 text-left
-												            cursor-pointer uppercase font-semibold tracking-[0.05em]
-												            transition-colors duration-200
-												            ${isActive ? 'bg-white text-[var(--main)]' : 'text-black hover:text-[var(--main)]'}`}
-											>
-												{item.title}
-												<LuChevronRight size={18} />
-											</button>
+											{/* A category opens its page; brands have none and only show the list. */}
+											{item.uri ? (
+												<Link href={item.uri} onClick={close} {...itemProps}>
+													{content}
+												</Link>
+											) : (
+												<button
+													type={'button'}
+													onClick={() => setActiveId(item.id)}
+													aria-current={isActive ? 'true' : undefined}
+													{...itemProps}
+												>
+													{content}
+												</button>
+											)}
 										</li>
 									);
 								})}
@@ -144,7 +159,7 @@ export default function CatalogButton() {
 										)}
 										<ul
 											className={
-												'grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1'
+												'grid grid-cols-[repeat(2,auto)] justify-start gap-x-8 gap-y-1'
 											}
 										>
 											{(active.sub ?? []).map((child) => (
