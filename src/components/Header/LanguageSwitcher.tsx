@@ -55,7 +55,7 @@ export default function LanguageSwitcher() {
 						exit={{ opacity: 0, y: -6, scale: 0.96 }}
 						transition={{ duration: 0.2 }}
 						className={
-							'absolute -top-22 sm:top-5 -right-2 mt-2 bg-white shadow-md z-12'
+							'absolute -top-22 sm:top-5 -right-2 mt-2 bg-white shadow-md z-21'
 						}
 					>
 						{routing.locales.map((code) => (
