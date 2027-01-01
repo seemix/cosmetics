@@ -10,14 +10,14 @@ export default function BreadCrumbs({
 		<nav
 			aria-label={'breadcrumbs'}
 			className={`flex gap-1 md:gap-2 text-[.8em] text-dark font-(family-name:--font-roboto) tracking-wide
-                        items-center p-4`}
+                        items-start md:items-center px-2 py-1 md:p-4 max-md:text-xs max-md:leading-4 max-md:tracking-normal`}
 		>
 			{breadcrumbs.map((item, index, array) => {
 				const isLast = index === array.length - 1;
 				return (
 					<p
 						key={`${item.id}-${item.title}`}
-						className={'flex items-center gap-2'}
+						className={'flex items-start md:items-center gap-1 md:gap-2'}
 					>
 						{item.href && !isLast ? (
 							<Link
@@ -33,7 +33,9 @@ export default function BreadCrumbs({
 						)}
 						{!isLast && (
 							<svg
-								className={'w-3 h-3 rtl:rotate-180 text-body'}
+								className={
+									'w-3 h-3 shrink-0 mt-0.5 md:mt-0 rtl:rotate-180 text-body'
+								}
 								aria-hidden={'true'}
 								xmlns="http://www.w3.org/2000/svg"
 								width="24"
