@@ -13,8 +13,11 @@ const sections = [
 ] as const;
 
 export default async function AccountPage() {
-	const t = await getTranslations('Account');
-	const breadCrumbs = [{ id: '0', title: t('account') }];
+	const t = await getTranslations();
+	const breadCrumbs = [
+		{ id: '0', title: t('StaticPages.Main'), href: '/' },
+		{ id: '1', title: t('Account.account') },
+	];
 
 	return (
 		<div
@@ -23,7 +26,7 @@ export default async function AccountPage() {
 			}
 		>
 			<BreadCrumbs breadcrumbs={breadCrumbs} />
-			<h1 className={'text-2xl font-bold px-4'}>{t('account')}</h1>
+			<h1 className={'sr-only'}>{t('Account.account')}</h1>
 			<ul className={'grid grid-cols-2 md:grid-cols-4 gap-4 p-4'}>
 				{sections.map(({ href, title, Icon }) => (
 					<li key={href}>
@@ -34,7 +37,7 @@ export default async function AccountPage() {
                                         hover:shadow-md transition-all duration-300`}
 						>
 							<Icon size={36} aria-hidden={true} />
-							{t(title)}
+							{t(`Account.${title}`)}
 						</Link>
 					</li>
 				))}
