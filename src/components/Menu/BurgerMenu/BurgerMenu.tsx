@@ -34,7 +34,9 @@ export default function BurgerMenu() {
 			</div>
 
 			<div
-				className={'flex shrink-0 justify-center border-t border-gray-200 py-4'}
+				className={
+					'flex shrink-0 justify-center border-t border-gray-200 py-4 text-sm'
+				}
 			>
 				<SocialIcons />
 			</div>

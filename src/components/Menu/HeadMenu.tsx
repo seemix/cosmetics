@@ -40,7 +40,7 @@ export default function HeadMenu({
 
 	return (
 		<nav
-			className={`flex gap-10 w-full max-w-130 justify-end items-center self-center text-md text-dark`}
+			className={`flex gap-10 w-full max-w-130 justify-end items-center self-center text-dark`}
 		>
 			<ul className={'flex flex-wrap w-full justify-evenly gap-x-1 gap-y-4'}>
 				{headMenuData.map((item) => (
@@ -49,8 +49,8 @@ export default function HeadMenu({
 							onClick={hideModal}
 							data-bubble={'true'}
 							href={`${item.link}`}
-							className={`whitespace-nowrap text-md sm:text-sm text-dark transition-colors py-2 sm:py-1
-            							duration-300 tracking-normal hover:text-[var(--main)] inline-block`}
+							className={`whitespace-nowrap text-dark transition-colors py-2 sm:py-1
+            							duration-300 hover:text-[var(--main)] inline-block`}
 						>
 							{t(item.name)}
 						</Link>

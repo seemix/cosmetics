@@ -13,7 +13,11 @@ export default function Header() {
 		// On sm+ the wrapper dissolves (display: contents) so the grey <header> is a
 		// direct child of the page column and can stick to the top on scroll.
 		<div className={'fixed bottom-0 left-0 w-full z-20 sm:contents'}>
-			<div className={'hidden sm:flex bg-gray-100 py-2 justify-evenly'}>
+			<div
+				className={
+					'hidden sm:flex bg-gray-100 py-2 justify-evenly font-(family-name:--font-roboto) text-[15px] tracking-[0.02em]'
+				}
+			>
 				<div className={'flex px-4 gap-4 w-full lg:w-[1100px] justify-between'}>
 					<SocialIcons />
 					<HeadMenu />

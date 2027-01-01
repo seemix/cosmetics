@@ -25,11 +25,11 @@ export default function SocialIcons() {
 			<a
 				aria-label={'Phone'}
 				href={`tel:${assets.phone}`}
-				className={`text-dark flex items-center text-sm transition-colors duration-300 
+				className={`text-dark flex items-center transition-colors duration-300 
                                             hover:text-[var(--main)]`}
 			>
 				<FaPhoneSquareAlt className={'w-6 sm:w-5 h-auto'} />
-				<p className={'hidden sm:block'}>{assets.phone}</p>
+				<p className={'hidden sm:block ml-1'}>{assets.phone}</p>
 			</a>
 		</div>
 	);
