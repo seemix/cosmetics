@@ -84,13 +84,19 @@ export default function ProductCard({
 				</Link>
 			</div>
 			<div>
-				<div className={'flex justify-between items-center px-3'}>
-					<p className={'text-gray-500 text-xs sm:text-sm'}>
+				<div
+					className={
+						'flex flex-wrap justify-between items-center gap-x-2 px-2 sm:px-3 max-sm:tracking-normal'
+					}
+				>
+					<p
+						className={'text-gray-500 text-[11px] sm:text-sm whitespace-nowrap'}
+					>
 						{t('shortArticle')}: {article}
 					</p>
 					{purchasable &&
 						(discountPrice ? (
-							<div>
+							<div className={'ml-auto whitespace-nowrap'}>
 								<p
 									className={'text-gray-400 over-lined text-sm sm:text-[.9em]'}
 								>
@@ -108,7 +114,7 @@ export default function ProductCard({
 							<p
 								className={`${
 									wholesalePrice ? 'text-green-500' : 'text-[var(--main)]'
-								} font-bold text-[1em] sm:text-[1.2em]`}
+								} font-bold text-[1em] sm:text-[1.2em] ml-auto whitespace-nowrap`}
 							>
 								{wholesalePrice || price} {currency}
 							</p>
